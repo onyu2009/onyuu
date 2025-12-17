@@ -1,0 +1,309 @@
+/* --- Toss Style Design System --- */
+:root {
+    --toss-blue: #3182f6;
+    --toss-blue-dark: #1b64da;
+    --bg-color: #f2f4f6;
+    --white: #ffffff;
+    --text-primary: #191f28;
+    --text-secondary: #8b95a1;
+    --text-grey: #b0b8c1;
+    --radius-l: 24px;
+    --radius-m: 16px;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+}
+
+body {
+    background-color: #e5e8eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- 모바일 앱 프레임 --- */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    background-color: var(--white);
+    position: relative;
+    overflow: hidden; /* 스크롤은 내부에서 처리 */
+    box-shadow: 0 0 40px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 네비게이션 */
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    flex-shrink: 0; /* 네비게이션 크기 고정 */
+}
+
+.nav-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* 프로그레스 바 */
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background-color: #e5e8eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--toss-blue);
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* 메인 콘텐츠 영역 (부모) */
+#main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* 내부 스크롤 제어 */
+    position: relative;
+}
+
+/* --- [1] 홈 & 결과 화면 (정중앙 정렬) --- */
+.home-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 수직 중앙! */
+    align-items: center;     /* 수평 중앙! */
+    text-align: center;
+    padding: 40px;
+    animation: fadeIn 0.5s ease;
+}
+
+.home-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.home-desc {
+    font-size: 17px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.emoji-icon {
+    font-size: 80px;
+    margin-bottom: 30px;
+    display: block;
+}
+
+/* --- [2] 퀴즈 카드 레이아웃 --- */
+.quiz-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background-color: var(--white);
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quiz-image-area {
+    width: 100%;
+    height: 280px;
+    background-color: #eee;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.quiz-image-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 퀴즈 텍스트 영역 (살짝 위로 정렬) */
+.quiz-content {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* 내용은 위에서부터 시작 */
+    overflow-y: auto; /* 내용 길면 스크롤 */
+    padding-top: 32px; /* 위쪽 여백 */
+}
+
+.quiz-badge {
+    display: inline-block;
+    background-color: rgba(49, 130, 246, 0.1);
+    color: var(--toss-blue);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    align-self: flex-start;
+}
+
+.quiz-question {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+/* 정답 영역 */
+.answer-area {
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #f2f4f6;
+    animation: fadeIn 0.5s ease;
+    width: 100%;
+}
+
+.hanja-big {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.answer-meaning {
+    font-size: 17px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.answer-desc {
+    background-color: #f9fafb;
+    padding: 16px;
+    border-radius: var(--radius-m);
+    font-size: 15px;
+    color: #4e5968;
+    line-height: 1.6;
+}
+
+/* 버튼 스타일 */
+.btn-primary {
+    width: 100%;
+    background-color: var(--toss-blue);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    padding: 18px;
+    border-radius: var(--radius-m);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    
+    /* 버튼 위치 핵심: 기본적으로는 약간의 여백만 가짐 */
+    margin-top: 24px; 
+    flex-shrink: 0;
+}
+
+.home-screen .btn-primary {
+    /* 홈 화면 버튼: 너무 넓지 않게, 적당한 최대 너비 */
+    max-width: 300px; 
+    margin-top: 20px;
+}
+
+.btn-primary:active {
+    background-color: var(--toss-blue-dark);
+    transform: scale(0.98);
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* =========================================================
+   💻 데스크탑 / 노트북 최적화 (화면 너비 1024px 이상)
+   ========================================================= */
+@media (min-width: 1024px) {
+
+    .app-container {
+        max-width: 960px;
+        height: 640px;
+        border-radius: 32px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+        margin: auto;
+    }
+
+    .navbar {
+        padding: 20px 40px;
+    }
+
+    /* 데스크탑에서 홈/결과 화면은 100% 중앙 정렬 */
+    .home-screen {
+        height: 100%;
+        justify-content: center;
+        padding-bottom: 60px; /* 시각적 중심 보정 */
+    }
+
+    /* 퀴즈 카드: 가로 분할 */
+    .quiz-card {
+        flex-direction: row;
+        border-radius: 0;
+    }
+
+    .quiz-image-area {
+        width: 50%;
+        height: 100%;
+        border-right: 1px solid #f2f4f6;
+    }
+
+    /* 데스크탑 퀴즈 내용 영역 */
+    .quiz-content {
+        width: 50%;
+        height: 100%;
+        padding: 60px 50px;
+        padding-top: 60px; /* 상단 여백 넉넉히 */
+        justify-content: flex-start; /* 위쪽 정렬 유지 */
+    }
+
+    .quiz-question {
+        font-size: 26px;
+        margin-bottom: 24px;
+    }
+
+    .hanja-big {
+        font-size: 42px;
+        margin-top: 10px;
+    }
+
+    /* 퀴즈 화면 버튼: 하단 여백 확보 및 분리 */
+    .quiz-content .btn-primary {
+        margin-top: 40px;
+    }
+}
